@@ -318,7 +318,7 @@ img { max-width: 100%; }
   position: relative;
   overflow: hidden;
   aspect-ratio: 9 / 16;
-  border-radius: 20px;
+  border-radius: 999px 999px 0 0;
   background: #0c1224;
   box-shadow: 0 46px 90px -46px rgba(14, 26, 22, 0.62);
 }
