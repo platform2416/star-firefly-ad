@@ -39,7 +39,7 @@
       if (val !== "" && val != null) node.textContent = String(val);
     });
     if (content.brand && content.brand.name) {
-      document.title = content.brand.name + " | " + (content.brand.tagline || "크리에이티브 광고 스튜디오");
+      document.title = content.brand.name + " | " + (content.brand.tagline || "블로그 광고 · 홈페이지 제작");
     }
   }
 
@@ -90,14 +90,14 @@
       return '<article class="work-card ' + esc(sizeCls) + offsetCls + '" data-cat="' + esc(c.cat || "all") + '" data-work-id="' + esc(c.id || ("w" + i)) + '">' +
         '<button type="button" class="work-card-btn" aria-haspopup="dialog">' +
           '<span class="work-media' + aspectCls + '">' +
-            '<img src="' + esc(c.image || "") + '" alt="' + esc((c.title || "작업물") + " — " + (c.type || "캠페인 시안")) + '" loading="lazy" decoding="async">' +
+            '<img src="' + esc(c.image || "") + '" alt="' + esc((c.title || "작업물") + " — " + (c.type || "제작 시안")) + '" loading="lazy" decoding="async">' +
             '<span class="work-badge">' + esc(badge) + '</span>' +
           '</span>' +
           '<span class="work-info">' +
             '<span class="work-meta"><span class="work-cat">' + esc(c.catLabel || "") + '</span><span>NO. ' + String(i + 1).padStart(2, "0") + '</span></span>' +
             '<span class="work-title">' + esc(c.title || "") + '</span>' +
             '<span class="work-type">' + esc(c.type || "") + '</span>' +
-            '<span class="work-more">캠페인 보기 <span aria-hidden="true">↗</span></span>' +
+            '<span class="work-more">시안 보기 <span aria-hidden="true">↗</span></span>' +
           '</span>' +
         '</button>' +
       '</article>';
@@ -133,8 +133,8 @@
     });
     if (!card) return;
     $("#wmImg").src = card.image || "";
-    $("#wmImg").alt = (card.title || "작업물") + " — " + (card.type || "캠페인 시안");
-    $("#wmCat").textContent = (card.catLabel || "") + " · 캠페인 시안";
+    $("#wmImg").alt = (card.title || "작업물") + " — " + (card.type || "제작 시안");
+    $("#wmCat").textContent = (card.catLabel || "") + " · 제작 시안";
     $("#wmTitle").textContent = card.title || "";
     $("#wmType").textContent = card.type || "";
     $("#wmSummary").textContent = card.summary || "";

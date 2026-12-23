@@ -160,7 +160,7 @@
       label: "태도",
       blank: function () { return { title: "", desc: "" }; },
       fields: [
-        { key: "title", label: "제목", type: "text", full: true, placeholder: "예: 기획 → 제작 → 집행" },
+        { key: "title", label: "제목", type: "text", full: true, placeholder: "예: 검색 유입 설계" },
         { key: "desc", label: "설명", type: "textarea", rows: 2, full: true, placeholder: "짧고 분명하게" }
       ]
     },
@@ -171,20 +171,20 @@
       label: "작업물",
       blank: function () {
         return {
-          id: "w" + Date.now(), cat: "sns", catLabel: "SNS·숏폼", title: "", type: "",
+          id: "w" + Date.now(), cat: "blog", catLabel: "블로그 광고", title: "", type: "",
           summary: "", goal: "", strategy: "", deliverables: "",
           image: "assets/img/work-01.jpg", size: "span-7", aspect: "wide", sampleNote: "시안·예시"
         };
       },
       fields: [
-        { key: "title", label: "카드 제목", type: "text", full: true, placeholder: "예: 불금엔 매콤 한 입" },
-        { key: "cat", label: "필터 카테고리", type: "select", options: [["sns", "SNS·숏폼"], ["search", "검색·콘텐츠"], ["brand", "브랜딩"]] },
-        { key: "catLabel", label: "카테고리 표시명", type: "text", placeholder: "SNS·숏폼" },
-        { key: "type", label: "유형 표시", type: "text", full: true, placeholder: "외식·로컬 매장 캠페인 예시" },
+        { key: "title", label: "카드 제목", type: "text", full: true, placeholder: "예: 오늘 저녁, 여기서 고기 사 갑니다" },
+        { key: "cat", label: "필터 카테고리", type: "select", options: [["blog", "블로그 광고"], ["home", "홈페이지 제작"], ["both", "블로그+홈페이지"]] },
+        { key: "catLabel", label: "카테고리 표시명", type: "text", placeholder: "블로그 광고" },
+        { key: "type", label: "유형 표시", type: "text", full: true, placeholder: "동네 정육·식당 블로그 광고 시안" },
         { key: "summary", label: "요약 문구", type: "textarea", rows: 2, full: true },
-        { key: "goal", label: "캠페인 목표 (상세창)", type: "text", full: true, placeholder: "주말 예약·방문 전환" },
+        { key: "goal", label: "작업 목표 (상세창)", type: "text", full: true, placeholder: "지역 검색 유입 · 매장 방문" },
         { key: "strategy", label: "전략 (상세창)", type: "textarea", rows: 2, full: true },
-        { key: "deliverables", label: "결과물 형태 (상세창)", type: "text", full: true, placeholder: "릴스 3편 · 카드뉴스 4장" },
+        { key: "deliverables", label: "결과물 형태 (상세창)", type: "text", full: true, placeholder: "블로그 포스팅 12편 · 키워드 세트" },
         { key: "image", label: "이미지 경로", type: "text", full: true, placeholder: "assets/img/work-01.jpg" },
         { key: "size", label: "카드 크기 (PC 그리드)", type: "select", options: [["span-7", "와이드 (7칸)"], ["span-5", "미디엄 (5칸)"], ["span-8", "와이드 (8칸)"], ["span-4", "내로우 (4칸)"]] },
         { key: "aspect", label: "이미지 비율", type: "select", options: [["wide", "가로형 (16:10)"], ["tall", "세로형 (4:5)"]] },
@@ -201,11 +201,11 @@
       },
       fields: [
         { key: "no", label: "번호", type: "text", placeholder: "예: 05" },
-        { key: "title", label: "서비스 이름", type: "text", placeholder: "예: SNS·숏폼 광고" },
+        { key: "title", label: "서비스 이름", type: "text", placeholder: "예: 네이버 블로그 광고·대행" },
         { key: "desc", label: "설명", type: "textarea", rows: 2, full: true },
-        { key: "tags", label: "태그 (쉼표로 구분)", type: "csv", full: true, placeholder: "인스타그램 릴스, 유튜브 쇼츠" },
+        { key: "tags", label: "태그 (쉼표로 구분)", type: "csv", full: true, placeholder: "키워드 기획, 원고 작성, 이미지 구성" },
         { key: "preview", label: "미리보기 이미지 경로", type: "text", placeholder: "assets/img/work-01.jpg" },
-        { key: "previewCaption", label: "미리보기 캡션", type: "text", placeholder: "릴스 캠페인 시안" }
+        { key: "previewCaption", label: "미리보기 캡션", type: "text", placeholder: "블로그 광고 시안" }
       ]
     },
     {
@@ -227,7 +227,7 @@
       blank: function () { return { no: "", title: "", desc: "" }; },
       fields: [
         { key: "no", label: "번호", type: "text", placeholder: "예: 05" },
-        { key: "title", label: "단계 이름", type: "text", placeholder: "예: 진단" },
+        { key: "title", label: "단계 이름", type: "text", placeholder: "예: 업종·키워드 상담" },
         { key: "desc", label: "설명", type: "textarea", rows: 2, full: true }
       ]
     },
