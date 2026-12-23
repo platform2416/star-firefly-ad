@@ -29,11 +29,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
   background: var(--ivory);
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
 }
 
 body {
@@ -44,15 +46,19 @@ body {
   font-size: 16px;
   line-height: 1.65;
   letter-spacing: -0.012em;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   overscroll-behavior-x: none;
+  touch-action: pan-y;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* 입력칸 글자는 16px 이상 — 모바일 브라우저 자동 확대 방지 */
+input, textarea, select { font-size: 16px; }
 
 /* 입력칸은 글 입력·커서 이동·복사·붙여넣기가 정상 동작해야 한다 */
 input, textarea, select, [contenteditable="true"] {
@@ -1350,6 +1356,7 @@ a.contact-chip:hover { border-color: var(--lime); color: var(--lime); }
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
+    touch-action: pan-x pan-y;
   }
   .step { flex: 0 0 min(78vw, 290px); scroll-snap-align: start; }
 }
