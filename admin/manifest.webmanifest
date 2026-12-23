@@ -1,0 +1,17 @@
+{
+  "name": "별 보는 개똥벌래 관리자",
+  "short_name": "개똥벌래 어드민",
+  "description": "별 보는 개똥벌래 홈페이지 관리자",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050912",
+  "theme_color": "#050912",
+  "icons": [
+    { "src": "../icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

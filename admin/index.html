@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko-KR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="theme-color" content="#050912">
+  <title>별 보는 개똥벌래 | 관리자</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="개똥벌래 어드민">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+  <header class="admin-header">
+    <div class="admin-wrap header-inner">
+      <a class="admin-brand" href="../" aria-label="별 보는 개똥벌래 홈페이지">
+        <span class="brand-name">별 보는 개똥벌래</span>
+        <span class="brand-tag">관리자</span>
+      </a>
+      <div class="header-actions">
+        <a class="abtn abtn-outline abtn-sm" href="../" aria-label="홈페이지 바로 보기">홈페이지 바로 보기</a>
+        <button type="button" class="abtn abtn-ghost abtn-sm" id="logoutBtn" hidden>로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap admin-main">
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ===== 로그인 ===== -->
+    <section class="panel login-panel" id="loginView" aria-labelledby="login-title">
+      <div class="panel-head">
+        <h1 id="login-title">관리자 로그인</h1>
+        <p class="panel-desc">관리자 아이디와 비밀번호로 로그인합니다.</p>
+      </div>
+
+      <form class="login-form" id="pwForm" novalidate>
+        <div class="field">
+          <label for="pwEmail">관리자 아이디</label>
+          <input spellcheck="false" id="pwEmail" name="username" type="text" inputmode="text" autocomplete="username" value="admin" placeholder="아이디 입력" required>
+        </div>
+        <div class="field">
+          <label for="pwPassword">비밀번호</label>
+          <input spellcheck="false" id="pwPassword" name="password" type="password" autocomplete="current-password" placeholder="비밀번호를 입력하세요" required>
+        </div>
+        <button type="submit" class="abtn abtn-gold abtn-block" id="pwLoginBtn">로그인</button>
+      </form>
+
+      <p class="form-msg" id="loginMsg" role="alert" hidden></p>
+    </section>
+
+    <!-- ===== 관리 화면 ===== -->
+    <section id="adminView" hidden aria-label="관리자 도구">
+
+      <div class="admin-status panel">
+        <div>
+          <p class="status-label">로그인된 관리자</p>
+          <p class="status-email" id="userEmail">admin</p>
+        </div>
+        <div class="header-actions">
+          <a class="abtn abtn-outline abtn-sm" href="../" target="_blank" rel="noopener">홈페이지 바로 보기</a>
+          <button type="button" class="abtn abtn-gold abtn-sm" id="inquiriesTopBtn">문의 접수 내역<span class="acc-count" id="inquiriesTopCount" hidden></span></button>
+          <button type="button" class="abtn abtn-ghost abtn-sm" id="logoutBtn2">로그아웃</button>
+        </div>
+        <p class="storage-mode-note">현재 브라우저 저장 모드(전 방문자 실시간 반영은 추후 DB 연결 시 적용) — 저장한 내용은 이 브라우저에만 보관됩니다.</p>
+      </div>
+
+      <!-- 1. 문의 접수 내역 (맨 위) -->
+      <section class="panel acc-panel" data-admin-section="inquiries" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accInquiriesBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">고객 문의</span>
+            <span class="acc-title" role="heading" aria-level="2">문의 접수 내역<span class="acc-count" id="inquiriesCount" hidden></span></span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accInquiriesBody">
+          <div class="acc-body-inner">
+            <div class="inquiries-wrap">
+              <div class="inquiries-head">
+                <p class="panel-desc">이 브라우저에 저장된 최근 문의 100건입니다. (현재 브라우저 저장 모드)</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="inquiriesRefreshBtn">새로고침</button>
+              </div>
+              <p class="form-msg" id="inquiriesMsg" role="alert" hidden></p>
+              <div class="inquiries-list" id="inquiriesList" aria-live="polite"></div>
+              <p class="empty-msg" id="inquiriesEmpty" hidden>아직 접수된 문의가 없습니다. 홈페이지 문의 폼에서 남긴 문의가 여기에 표시됩니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ① 첫 화면 (히어로) -->
+      <section class="panel acc-panel" data-admin-section="hero" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accHeroBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 1 · 첫 화면</span>
+            <span class="acc-title" role="heading" aria-level="2">① 첫 화면 (히어로)</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accHeroBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">홈페이지 맨 위 첫 화면의 배지·큰 제목·소개 문구와 버튼, 우측 아트 캡션입니다.</p>
+            <form id="heroForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="fHeroBadge">상단 배지 문구 <small>(첫 화면 맨 위 작은 배지)</small></label>
+                <input spellcheck="false" id="fHeroBadge" data-field="hero.badge" type="text" placeholder="크리에이티브 광고 스튜디오">
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fHeroTitle1">메인 제목 1줄 <small>(예: 작은 빛이)</small></label>
+                  <input spellcheck="false" id="fHeroTitle1" data-field="hero.titleLine1" type="text">
+                </div>
+                <div class="field">
+                  <label for="fHeroTitle2">메인 제목 2줄 <small>(강조 줄 · 예: 밤을 바꿉니다.)</small></label>
+                  <input spellcheck="false" id="fHeroTitle2" data-field="hero.titleLine2" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fHeroSub">메인 소개 문구 <small>(큰 제목 아래 한두 줄)</small></label>
+                <textarea spellcheck="false" id="fHeroSub" data-field="hero.sub" rows="2"></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fHeroCta1">버튼 1 문구 <small>(문의 섹션으로 이동)</small></label>
+                  <input spellcheck="false" id="fHeroCta1" data-field="hero.cta1" type="text">
+                </div>
+                <div class="field">
+                  <label for="fHeroCta2">버튼 2 문구 <small>(작업물 섹션으로 이동)</small></label>
+                  <input spellcheck="false" id="fHeroCta2" data-field="hero.cta2" type="text">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fHeroArtLabel">아트 프레임 라벨 <small>(예: FEATURED — 2026)</small></label>
+                  <input spellcheck="false" id="fHeroArtLabel" data-field="hero.artLabel" type="text">
+                </div>
+                <div class="field">
+                  <label for="fHeroArtCaption">아트 프레임 캡션</label>
+                  <input spellcheck="false" id="fHeroArtCaption" data-field="hero.artCaption" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fHeroSideNote">세로 사이드 문구 <small>(넓은 화면 왼쪽 가장자리의 작은 영문)</small></label>
+                <input spellcheck="false" id="fHeroSideNote" data-field="hero.sideNote" type="text">
+              </div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ② 매니페스토 -->
+      <section class="panel acc-panel" data-admin-section="manifesto" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accManifestoBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 2 · 매니페스토</span>
+            <span class="acc-title" role="heading" aria-level="2">② 매니페스토 밴드</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accManifestoBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">첫 화면 아래 짙은 숲색 밴드의 큰 문장과 세 가지 태도입니다.</p>
+            <form id="manifestoForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="fManEyebrow">섹션 배지 <small>(영문 작은 라벨)</small></label>
+                <input spellcheck="false" id="fManEyebrow" data-field="manifesto.eyebrow" type="text">
+              </div>
+              <div class="field">
+                <label for="fManLine1">큰 문장 1줄</label>
+                <input spellcheck="false" id="fManLine1" data-field="manifesto.line1" type="text">
+              </div>
+              <div class="field">
+                <label for="fManLine2">큰 문장 2줄 <small>(들여쓰기 · 흐린 색으로 표시)</small></label>
+                <input spellcheck="false" id="fManLine2" data-field="manifesto.line2" type="text">
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">태도 3가지</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addPillarBtn">+ 태도 추가</button>
+              </div>
+              <div class="cards-list" id="manifestoAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ③ 작업물 -->
+      <section class="panel acc-panel" data-admin-section="works" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accWorksBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 3 · 작업물</span>
+            <span class="acc-title" role="heading" aria-level="2">③ 작업물 (포트폴리오)</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accWorksBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">매거진 그리드에 보이는 작업물 카드입니다. 카드를 누르면 열리는 상세창의 목표·전략·결과물도 여기서 수정합니다. 실제 고객사 사례가 아닌 <b>시안·예시</b>로 표시됩니다.</p>
+            <form id="worksForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fWorksEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fWorksEyebrow" data-field="works.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fWorksTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fWorksTitle" data-field="works.title" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fWorksSub">섹션 소개 문구</label>
+                <textarea spellcheck="false" id="fWorksSub" data-field="works.sub" rows="2"></textarea>
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">작업물 카드</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addWorkBtn">+ 작업물 추가</button>
+              </div>
+              <div class="cards-list" id="worksAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ④ 서비스 -->
+      <section class="panel acc-panel" data-admin-section="services" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accServicesBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 4 · 서비스</span>
+            <span class="acc-title" role="heading" aria-level="2">④ 서비스 (01 ~ 04 펼침 리스트)</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accServicesBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">짙은 잉크색 섹션의 01~04 번호 리스트입니다. 행을 누르면 설명이 펼쳐지고 오른쪽 미리보기 이미지가 바뀝니다. (이미지 경로는 사이트 안의 파일 경로입니다.)</p>
+            <form id="servicesForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fSvcEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fSvcEyebrow" data-field="services.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fSvcTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fSvcTitle" data-field="services.title" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fSvcSub">섹션 소개 문구</label>
+                <textarea spellcheck="false" id="fSvcSub" data-field="services.sub" rows="2"></textarea>
+              </div>
+              <div class="field">
+                <label for="fSvcMediaNote">하단 매체 안내 한 줄</label>
+                <input spellcheck="false" id="fSvcMediaNote" data-field="services.mediaNote" type="text">
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">서비스 항목</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addServiceBtn">+ 서비스 추가</button>
+              </div>
+              <div class="cards-list" id="servicesAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ⑤ 왜 별 보는 개똥벌래인가 -->
+      <section class="panel acc-panel" data-admin-section="values" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accValuesBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 5 · 우리의 태도</span>
+            <span class="acc-title" role="heading" aria-level="2">⑤ 왜 별 보는 개똥벌래인가</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accValuesBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">연쿨그레이 배경의 두 단 섹션입니다. 왼쪽 제목·소개와 오른쪽 번호 리스트를 수정합니다.</p>
+            <form id="valuesForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fValEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fValEyebrow" data-field="values.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fValTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fValTitle" data-field="values.title" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fValSub">소개 문구</label>
+                <textarea spellcheck="false" id="fValSub" data-field="values.sub" rows="2"></textarea>
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">항목 목록</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addValueBtn">+ 항목 추가</button>
+              </div>
+              <div class="cards-list" id="valuesAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ⑥ 진행 방식 -->
+      <section class="panel acc-panel" data-admin-section="process" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accProcessBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 6 · 진행 방식</span>
+            <span class="acc-title" role="heading" aria-level="2">⑥ 진행 방식 (01 ~ 04 단계)</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accProcessBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">홈페이지의 '빛을 켜는 네 단계' 가로 스텝입니다. 번호·제목·설명을 수정합니다.</p>
+            <form id="processForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fProcEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fProcEyebrow" data-field="process.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fProcTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fProcTitle" data-field="process.title" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fProcSub">섹션 소개 문구</label>
+                <textarea spellcheck="false" id="fProcSub" data-field="process.sub" rows="2"></textarea>
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">진행 단계</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addProcessBtn">+ 단계 추가</button>
+              </div>
+              <div class="cards-list" id="processAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ⑦ FAQ -->
+      <section class="panel acc-panel" data-admin-section="faq" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accFaqBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 7 · FAQ</span>
+            <span class="acc-title" role="heading" aria-level="2">⑦ 자주 묻는 질문</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accFaqBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">얇은 구분선 아코디언에 표시되는 질문과 답변입니다.</p>
+            <form id="faqForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fFaqEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fFaqEyebrow" data-field="faq.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fFaqTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fFaqTitle" data-field="faq.title" type="text">
+                </div>
+              </div>
+              <div class="admin-sub-actions">
+                <p class="form-group-title">질문 · 답변</p>
+                <button type="button" class="abtn abtn-outline abtn-sm" id="addFaqBtn">+ 질문 추가</button>
+              </div>
+              <div class="cards-list" id="faqAdminList" aria-live="polite"></div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. ⑧ 문의 · 연락처 -->
+      <section class="panel acc-panel" data-admin-section="contact" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accContactBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 8 · 문의</span>
+            <span class="acc-title" role="heading" aria-level="2">⑧ 문의 · 연락처</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accContactBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">짙은 잉크색 문의 섹션의 제목·안내 문구와 전화·이메일·카카오톡 정보입니다. 전화·이메일·카카오 링크를 비워 두면 홈페이지에는 자리표시 문구(등록 예정 등)가 표시됩니다.</p>
+            <form id="adminContactForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fConEyebrow">섹션 배지</label>
+                  <input spellcheck="false" id="fConEyebrow" data-field="contact.eyebrow" type="text">
+                </div>
+                <div class="field">
+                  <label for="fConTitle">섹션 제목</label>
+                  <input spellcheck="false" id="fConTitle" data-field="contact.title" type="text">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fConSub">섹션 소개 문구</label>
+                <textarea spellcheck="false" id="fConSub" data-field="contact.sub" rows="2"></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fConPhone">전화번호 <small>(비우면 자리표시)</small></label>
+                  <input spellcheck="false" id="fConPhone" data-field="contact.phone" type="tel" inputmode="tel" placeholder="예: 010-0000-0000">
+                </div>
+                <div class="field">
+                  <label for="fConPhonePh">전화 자리표시 문구</label>
+                  <input spellcheck="false" id="fConPhonePh" data-field="contact.phonePlaceholder" type="text" placeholder="번호 등록 예정">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fConEmail">이메일 <small>(비우면 자리표시)</small></label>
+                  <input spellcheck="false" id="fConEmail" data-field="contact.email" type="email" inputmode="email" placeholder="hello@example.com">
+                </div>
+                <div class="field">
+                  <label for="fConEmailPh">이메일 자리표시 문구</label>
+                  <input spellcheck="false" id="fConEmailPh" data-field="contact.emailPlaceholder" type="text" placeholder="이메일 등록 예정">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fConKakao">카카오톡 채널 링크 <small>(비우면 자리표시)</small></label>
+                  <input spellcheck="false" id="fConKakao" data-field="contact.kakaoUrl" type="url" inputmode="url" placeholder="https://open.kakao.com/o/...">
+                </div>
+                <div class="field">
+                  <label for="fConKakaoPh">카카오 자리표시 문구</label>
+                  <input spellcheck="false" id="fConKakaoPh" data-field="contact.kakaoPlaceholder" type="text" placeholder="카카오톡 채널 준비 중">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fConHours">상담 시간</label>
+                  <input spellcheck="false" id="fConHours" data-field="contact.hours" type="text" placeholder="평일 09:00 — 18:00">
+                </div>
+                <div class="field">
+                  <label for="fConCategories">관심 분야 선택지 <small>(쉼표로 구분)</small></label>
+                  <input spellcheck="false" id="fConCategories" data-field="contact.categories" data-type="csv" type="text" placeholder="SNS·숏폼, 검색·콘텐츠, 브랜드·홈페이지">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fConNotice">폼 아래 작은 안내 문구</label>
+                <textarea spellcheck="false" id="fConNotice" data-field="contact.notice" rows="2"></textarea>
+              </div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ⑨ 홈페이지 하단 정보 -->
+      <section class="panel acc-panel" data-admin-section="footer" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accFooterBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">홈페이지 순서 9 · 맨 아래</span>
+            <span class="acc-title" role="heading" aria-level="2">⑨ 홈페이지 하단 정보</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accFooterBody">
+          <div class="acc-body-inner">
+            <p class="panel-desc">홈페이지 맨 아래 사업자 정보와 카피라이트입니다. 맨 앞 © 글자는 관리자 페이지로 가는 숨은 링크로 자동 유지됩니다.</p>
+            <form id="footerForm" class="form-grid" novalidate>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fFtCompany">상호</label>
+                  <input spellcheck="false" id="fFtCompany" data-field="footer.company" type="text" autocomplete="organization">
+                </div>
+                <div class="field">
+                  <label for="fFtCeo">대표자</label>
+                  <input spellcheck="false" id="fFtCeo" data-field="footer.ceo" type="text" placeholder="대표자 이름 또는 등록 예정">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fFtBizNo">사업자등록번호</label>
+                  <input spellcheck="false" id="fFtBizNo" data-field="footer.bizNo" type="text" inputmode="numeric" placeholder="등록 예정">
+                </div>
+                <div class="field">
+                  <label for="fFtPhone">연락처</label>
+                  <input spellcheck="false" id="fFtPhone" data-field="footer.phone" type="tel" inputmode="tel" placeholder="등록 예정">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fFtEmail">이메일 <small>(비우면 표시하지 않음)</small></label>
+                  <input spellcheck="false" id="fFtEmail" data-field="footer.email" type="email" inputmode="email" placeholder="hello@example.com">
+                </div>
+                <div class="field">
+                  <label for="fFtAddress">주소</label>
+                  <input spellcheck="false" id="fFtAddress" data-field="footer.address" type="text" placeholder="등록 예정">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fFtCopyright">하단 카피라이트 문구 <small>(맨 앞 © 는 숨은 링크로 유지)</small></label>
+                <input spellcheck="false" id="fFtCopyright" data-field="footer.copyright" type="text" placeholder="© 2026 별 보는 개똥벌래.">
+              </div>
+              <div class="field">
+                <label for="fFtNote">하단 오른쪽 작은 안내</label>
+                <textarea spellcheck="false" id="fFtNote" data-field="footer.note" rows="2"></textarea>
+              </div>
+              <div class="panel-actions">
+                <button type="submit" class="abtn abtn-gold">하단 정보 저장</button>
+                <span class="inline-msg" data-form-msg role="status"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ⑩ 데이터 관리 -->
+      <section class="panel acc-panel" data-admin-section="data" data-acc>
+        <button type="button" class="acc-head" aria-expanded="false" aria-controls="accDataBody">
+          <span class="acc-head-text">
+            <span class="panel-eyebrow">백업 · 초기화</span>
+            <span class="acc-title" role="heading" aria-level="2">⑩ 데이터 관리 (JSON 내보내기 · 불러오기 · 초기화)</span>
+          </span>
+          <span class="acc-toggle" aria-hidden="true">▾ 펼치기</span>
+        </button>
+        <div class="acc-body" id="accDataBody">
+          <div class="acc-body-inner">
+            <div class="data-wrap">
+              <p class="panel-desc">홈페이지 문구 설정을 JSON 파일로 내보내거나 불러올 수 있습니다. 불러오기와 초기화는 현재 브라우저에 저장된 설정을 바꿉니다.</p>
+              <div class="data-actions">
+                <button type="button" class="abtn abtn-gold" id="exportBtn">JSON 내보내기</button>
+                <label class="abtn abtn-outline" for="importInput" role="button" tabindex="0" id="importBtn">JSON 불러오기</label>
+                <input class="data-file-input" type="file" id="importInput" accept="application/json,.json">
+                <button type="button" class="abtn abtn-danger" id="resetBtn">전체 초기화</button>
+              </div>
+              <p class="data-note">※ 문의 접수 내역은 사이트 설정 JSON에 포함되지 않습니다.</p>
+              <p class="inline-msg" id="dataMsg" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="../assets/js/content.js?v=1"></script>
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
