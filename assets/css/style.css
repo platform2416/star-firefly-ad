@@ -286,10 +286,12 @@ img { max-width: 100%; }
 .hero-sub {
   max-width: 29em;
   margin-top: clamp(22px, 2.6vw, 32px);
+  padding-right: 0.5em;
   font-size: clamp(15.5px, 1.3vw, 18px);
   line-height: 1.78;
   color: var(--muted);
   word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .hero-cta {
   display: flex;
@@ -303,24 +305,27 @@ img { max-width: 100%; }
   position: relative;
   justify-self: end;
   width: 100%;
-  max-width: 430px;
+  max-width: 362px;
   margin: 0;
 }
 .hero-art-frame {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16;
   border-radius: 999px 999px 8px 8px;
   background: #12231D;
   box-shadow: 0 46px 90px -46px rgba(14, 26, 22, 0.62);
 }
-.hero-art-frame img {
+.hero-art-frame img,
+.hero-art-frame video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.015);
+  object-position: center 42%;
 }
+.hero-art-frame img { transform: scale(1.015); }
+.hero-video { background: #0B1A33 no-repeat center / cover; }
 .hero-art-frame::after {
   content: "";
   position: absolute;
@@ -1388,7 +1393,12 @@ a.contact-chip:hover { border-color: var(--lime); color: var(--lime); }
   .brand-name { font-size: 15.5px; }
   .brand-mark { width: 22px; height: 22px; }
   .hero-title { font-size: clamp(38px, 11.5vw, 56px); }
-  .hero-art { max-width: 300px; }
+  .hero-sub {
+    padding-right: 14px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .hero-art { max-width: 280px; }
   .contact-line { grid-template-columns: 72px minmax(0, 1fr); }
   .modal-close { top: 8px; right: 8px; }
 }
