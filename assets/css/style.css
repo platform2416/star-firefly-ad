@@ -213,38 +213,6 @@ img { max-width: 100%; }
   letter-spacing: -0.035em;
   white-space: nowrap;
 }
-.nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 2.2vw, 30px);
-}
-.nav a {
-  position: relative;
-  padding: 6px 0;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  opacity: 0.78;
-  transition: opacity 0.2s ease;
-  white-space: nowrap;
-}
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.nav a:hover { opacity: 1; }
-.nav a:hover::after { transform: scaleX(1); }
-.nav .nav-contact { font-weight: 800; opacity: 1; }
-
 /* ---------- 히어로 ---------- */
 .hero {
   position: relative;
@@ -1416,12 +1384,9 @@ a.contact-chip:hover { border-color: var(--lime); color: var(--lime); }
 }
 
 @media (max-width: 640px) {
-  .nav a.nav-hide-sm { display: none; }
   .header-inner { min-height: 62px; }
   .brand-name { font-size: 15.5px; }
   .brand-mark { width: 22px; height: 22px; }
-  .nav { gap: 14px; }
-  .nav a { font-size: 13px; }
   .hero-title { font-size: clamp(38px, 11.5vw, 56px); }
   .hero-art { max-width: 300px; }
   .contact-line { grid-template-columns: 72px minmax(0, 1fr); }
@@ -1430,8 +1395,6 @@ a.contact-chip:hover { border-color: var(--lime); color: var(--lime); }
 
 @media (max-width: 380px) {
   .brand-name { font-size: 14.5px; }
-  .nav { gap: 10px; }
-  .nav a { font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
