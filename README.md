@@ -11,12 +11,12 @@
 - `assets/js/content.js` — 기본 콘텐츠와 localStorage 저장소 공통 모듈
 - `assets/js/app.js` — 홈페이지 렌더링 · 인터랙션
 - `admin/` — 아코디언 관리자 (브라우저 localStorage 저장 · JSON 내보내기/불러오기 · 초기화)
-- `assets/img/` — 시안 이미지 (hero-featured, work-01~10)
+- `assets/img/` — 시안 이미지 (hero-featured, work-01~11)
 
 ## 저장 방식
 현재 GitHub Pages 정적 호스팅이므로 설정과 문의 내역은 현재 브라우저의 `localStorage`에만 저장됩니다. 방문자 전체에 실시간 반영하거나 실제 문의 접수를 받으려면 추후 DB 연결이 필요합니다.
 
-- 설정 키: `starbug_site_v2`
+- 설정 키: `starbug_site_v3`
 - 문의 키: `starbug_inquiries_v1`
 
 ## 문의
